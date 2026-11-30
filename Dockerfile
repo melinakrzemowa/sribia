@@ -1,8 +1,10 @@
-# Keep OTP on a patched release: 28.5.0.6-.8 fixed the inet driver overflow and the
-# TLS client bugs of autumn 2026 (CVE-2026-75538, CVE-2026-89422, CVE-2026-94200).
+# Keep OTP on a patched release: 28.5.0.6-.9 fixed the inet driver overflow and the
+# TLS client bugs of autumn 2026 (CVE-2026-75538, CVE-2026-89422, CVE-2026-94200 and,
+# only in 28.5.0.9, CVE-2026-124286: a TLS 1.2 client accepted a server without a
+# certificate).
 # The tag must exist on hexpm/elixir, and the release image below uses the same
 # Debian snapshot.
-FROM hexpm/elixir:1.19.7-erlang-28.5.0.8-debian-bookworm-20261104-slim AS build
+FROM hexpm/elixir:1.19.7-erlang-28.5.0.9-debian-bookworm-20261123-slim AS build
 
 # install build dependencies
 RUN apt-get update && \
@@ -44,7 +46,7 @@ COPY lib lib
 RUN mix do compile, release
 
 # prepare release image
-FROM debian:bookworm-20261104-slim AS app
+FROM debian:bookworm-20261123-slim AS app
 
 # install build dependencies
 RUN apt-get update && \

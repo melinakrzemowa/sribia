@@ -73,7 +73,7 @@ mix esbuild default    # Build JS assets
 
 ## Deployment
 
-- Docker multi-stage build (hexpm/elixir:1.19.7-erlang-28.5.0.8 on a Debian 12 snapshot; keep OTP on a patched release)
+- Docker multi-stage build (hexpm/elixir:1.19.7-erlang-28.5.0.9 on a Debian 12 snapshot; keep OTP on a patched release)
 - `assets/package-lock.json` records the versions of `phoenix` and `phoenix_html` taken from `../deps`: after updating those Hex packages run `npm --prefix assets install --package-lock-only`, or `npm ci` in the Docker build fails
 - GitHub Actions: CI runs tests, Deploy builds arm64 image -> GHCR -> SSH via Cloudflare Tunnel -> docker compose up
 - Production env vars: `DATABASE_URL`, `SECRET_KEY_BASE`, `HOST`, `VERSION`
